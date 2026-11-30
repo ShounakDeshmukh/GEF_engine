@@ -4,7 +4,10 @@ All notable changes to Deadlock are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/). Only `include/engine/` is covered by
 the version contract.
 
-## [Unreleased]
+## [0.5.0] - 2026-11-30
+
+Pool allocator and pooled Scene storage. Consuming repos should pin
+`GIT_TAG v0.5.0`.
 
 ### Added
 
