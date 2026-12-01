@@ -96,6 +96,10 @@ public:
     /** Draws Text at position (top-left corner), check against cache based on id */
     void drawText(EntityId id, const Text& text, glm::vec2 position);
 
+    /** Size text would have if drawn in font, e.g. to center or right-align it. Throws
+     *  std::out_of_range if font is not a valid id. */
+    glm::vec2 measureText(FontId font, const std::string& text) const;
+
 
     /** Deletes cached texture associated with a Text Entity based on EntityId */
     void deleteCachedText(EntityId id){textCache_.erase(id);}

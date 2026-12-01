@@ -170,6 +170,15 @@ void Renderer::drawText(EntityId id, const Text& text, glm::vec2 position) {
 
 }
 
+glm::vec2 Renderer::measureText(FontId font, const std::string& text) const {
+    int w = 0;
+    int h = 0;
+    if (!TTF_GetStringSize(fonts_.at(font).get(), text.c_str(), text.size(), &w, &h)) {
+        throw std::runtime_error(SDL_GetError());
+    }
+    return {static_cast<float>(w), static_cast<float>(h)};
+}
+
 
 void Renderer::rebuildTextCache(EntityId id, const Text& text) {
     TTF_Font* fontHandle = fonts_.at(text.font).get();
